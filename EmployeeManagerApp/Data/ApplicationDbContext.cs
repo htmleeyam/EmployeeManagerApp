@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+
+using Microsoft.EntityFrameworkCore;
 using EmployeeManagerApp.Models;
 
 namespace EmployeeManagerApp.Data
@@ -12,5 +13,20 @@ namespace EmployeeManagerApp.Data
         }
 
         public DbSet<Employee> Employees { get; set; }
+
+        public DbSet<Equipment> Equipment { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Employee>()
+                .Property(e => e.Salary)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<Equipment>()
+                .Property(e => e.Price)
+                .HasPrecision(18, 2);
+        }
     }
 }
